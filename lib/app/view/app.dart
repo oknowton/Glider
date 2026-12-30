@@ -1,11 +1,10 @@
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:glider/app/extensions/theme_mode_extension.dart';
-import 'package:glider/app/extensions/variant_extension.dart';
+import 'package:glider/app/theme/solarized_color_scheme.dart';
 import 'package:glider/common/constants/app_spacing.dart';
 import 'package:glider/settings/cubit/settings_cubit.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -25,33 +24,27 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DynamicColorBuilder(
-      builder: (lightDynamic, darkDynamic) =>
-          BlocBuilder<SettingsCubit, SettingsState>(
-        bloc: _settingsCubit,
-        buildWhen: (previous, current) =>
-            previous.themeMode != current.themeMode ||
-            previous.useDynamicTheme != current.useDynamicTheme ||
-            previous.themeColor != current.themeColor ||
-            previous.themeVariant != current.themeVariant ||
-            previous.usePureBackground != current.usePureBackground ||
-            previous.font != current.font,
-        builder: (context, state) => MaterialApp.router(
-          routerConfig: _routerConfig,
-          theme: _buildTheme(context, state, lightDynamic, Brightness.light),
-          darkTheme: _buildTheme(context, state, darkDynamic, Brightness.dark),
-          themeMode: state.themeMode.toMaterialThemeMode(),
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            RelativeTimeLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          debugShowCheckedModeBanner: false,
-          scrollBehavior: _AppScrollBehavior(_deviceInfo),
-        ),
+    return BlocBuilder<SettingsCubit, SettingsState>(
+      bloc: _settingsCubit,
+      buildWhen: (previous, current) =>
+          previous.themeMode != current.themeMode ||
+          previous.usePureBackground != current.usePureBackground ||
+          previous.font != current.font,
+      builder: (context, state) => MaterialApp.router(
+        routerConfig: _routerConfig,
+        theme: _buildTheme(context, state, Brightness.light),
+        darkTheme: _buildTheme(context, state, Brightness.dark),
+        themeMode: state.themeMode.toMaterialThemeMode(),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          RelativeTimeLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        debugShowCheckedModeBanner: false,
+        scrollBehavior: _AppScrollBehavior(_deviceInfo),
       ),
     );
   }
@@ -59,22 +52,9 @@ class App extends StatelessWidget {
   ThemeData _buildTheme(
     BuildContext context,
     SettingsState state,
-    ColorScheme? dynamicColorScheme,
     Brightness brightness,
   ) {
-    final colorScheme = switch (state) {
-      SettingsState(useDynamicTheme: true) when dynamicColorScheme != null =>
-        dynamicColorScheme,
-      SettingsState(useDynamicTheme: true) => ColorScheme.fromSeed(
-          seedColor: state.themeColor,
-          brightness: brightness,
-        ),
-      final state => state.themeVariant.toColorScheme(
-          state.themeColor,
-          brightness,
-        ),
-    }
-        .copyWith(
+    final colorScheme = solarizedColorScheme(brightness).copyWith(
       surface: state.usePureBackground
           ? brightness == Brightness.dark
               ? Colors.black
