@@ -13,11 +13,9 @@ import 'package:glider/item/widgets/item_data_tile.dart';
 import 'package:glider/l10n/extensions/app_localizations_extension.dart';
 import 'package:glider/settings/cubit/settings_cubit.dart';
 import 'package:glider/settings/extensions/theme_mode_extension.dart';
-import 'package:glider/settings/extensions/variant_extension.dart';
 import 'package:glider/settings/widgets/menu_list_tile.dart';
 import 'package:glider_domain/glider_domain.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_color_utilities/material_color_utilities.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage(this._settingsCubit, {super.key});
@@ -112,35 +110,6 @@ class _SettingsBody extends StatelessWidget {
               onChanged: _settingsCubit.setThemeMode,
               values: ThemeMode.values,
               selected: (value) => state.themeMode == value,
-              childBuilder: (value) => Text(value.capitalizedLabel),
-            ),
-            SwitchListTile.adaptive(
-              value: state.useDynamicTheme,
-              onChanged: _settingsCubit.setUseDynamicTheme,
-              title: Text(context.l10n.dynamicTheme),
-              subtitle: Text(context.l10n.dynamicThemeDescription),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-            ),
-            ListTile(
-              title: Text(context.l10n.themeColor),
-              trailing: Icon(
-                Icons.circle,
-                color: state.themeColor,
-                size: 40,
-              ),
-              enabled: !state.useDynamicTheme,
-              onTap: () async => context.push<void>(
-                AppRoute.themeColorDialog.location(),
-              ),
-            ),
-            MenuListTile(
-              title: Text(context.l10n.themeVariant),
-              trailing: Text(state.themeVariant.capitalizedLabel),
-              enabled: !state.useDynamicTheme,
-              onChanged: _settingsCubit.setThemeVariant,
-              values: Variant.values,
-              selected: (value) => state.themeVariant == value,
               childBuilder: (value) => Text(value.capitalizedLabel),
             ),
             SwitchListTile.adaptive(

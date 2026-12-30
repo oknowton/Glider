@@ -16,7 +16,7 @@ const _cyan = Color(0xff2aa198);
 ColorScheme solarizedColorScheme(Brightness brightness) {
   final isDark = brightness == Brightness.dark;
   final background = isDark ? _base03 : _base3;
-  final surfaceVariant = isDark ? _base02 : _base2;
+  final surfaceHighlight = isDark ? _base02 : _base2;
   final foreground = isDark ? _base0 : _base00;
   final secondaryForeground = isDark ? _base1 : _base01;
 
@@ -24,26 +24,32 @@ ColorScheme solarizedColorScheme(Brightness brightness) {
     brightness: brightness,
     primary: _blue,
     onPrimary: _base03,
-    primaryContainer: surfaceVariant,
+    primaryContainer: surfaceHighlight,
     onPrimaryContainer: foreground,
     secondary: _cyan,
     onSecondary: _base03,
-    secondaryContainer: surfaceVariant,
+    secondaryContainer: surfaceHighlight,
     onSecondaryContainer: foreground,
     tertiary: _yellow,
     onTertiary: _base03,
-    tertiaryContainer: surfaceVariant,
+    tertiaryContainer: surfaceHighlight,
     onTertiaryContainer: foreground,
     error: _red,
     onError: _base3,
-    errorContainer: surfaceVariant,
+    errorContainer: surfaceHighlight,
     onErrorContainer: foreground,
     surface: background,
     onSurface: foreground,
-    surfaceVariant: surfaceVariant,
+    surfaceDim: isDark ? background : surfaceHighlight,
+    surfaceBright: isDark ? surfaceHighlight : background,
+    surfaceContainerLowest: background,
+    surfaceContainerLow: surfaceHighlight,
+    surfaceContainer: surfaceHighlight,
+    surfaceContainerHigh: surfaceHighlight,
+    surfaceContainerHighest: surfaceHighlight,
     onSurfaceVariant: secondaryForeground,
     outline: secondaryForeground,
-    outlineVariant: surfaceVariant,
+    outlineVariant: surfaceHighlight,
     shadow: _base03,
     scrim: _base03,
     inverseSurface: foreground,
