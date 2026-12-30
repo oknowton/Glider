@@ -19,9 +19,7 @@ runs:
     - name: Cache Homebrew
       uses: actions/cache@v3
       with:
-        path: |
-          ${{ env.HOMEBREW_CELLAR }}/dart
-          ${{ env.HOMEBREW_CELLAR }}/fvm@${{ inputs.fvm-version }}
+        path: ${{ env.HOMEBREW_CELLAR }}/fvm@${{ inputs.fvm-version }}
         key: ${{ runner.os }}-homebrew-fvm-${{ inputs.fvm-version }}
         restore-keys: ${{ runner.os }}-homebrew-fvm-
     - name: Cache FVM
@@ -39,8 +37,8 @@ runs:
     - name: Set up FVM
       shell: bash
       run: |
-        brew tap leoafarias/fvm
-        brew link dart fvm@${{ inputs.fvm-version }} || brew install fvm@${{ inputs.fvm-version }}
+        brew tap btwld/fvm
+        brew install btwld/fvm/fvm@${{ inputs.fvm-version }}
       env:
         HOMEBREW_NO_ENV_HINTS: '1'
     - name: Set up Flutter
