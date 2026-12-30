@@ -9,7 +9,7 @@ runs:
   using: composite
   steps:
     - name: Set up Homebrew
-      uses: Homebrew/actions/setup-homebrew@master
+      uses: Homebrew/actions/setup-homebrew@main
     - name: Disable Homebrew analytics
       shell: bash
       run: brew analytics off
