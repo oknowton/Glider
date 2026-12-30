@@ -45,3 +45,8 @@ runs:
     - name: Bootstrap workspace
       shell: bash
       run: fvm flutter pub global run melos bootstrap
+    - name: Generate localizations
+      shell: bash
+      run: |
+        fvm flutter gen-l10n
+        fvm flutter pub get
