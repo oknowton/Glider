@@ -13,15 +13,6 @@ runs:
     - name: Disable Homebrew analytics
       shell: bash
       run: brew analytics off
-    - name: Get Homebrew directory
-      shell: bash
-      run: echo "HOMEBREW_CELLAR=$(brew --cellar)" >> $GITHUB_ENV
-    - name: Cache Homebrew
-      uses: actions/cache@v3
-      with:
-        path: ${{ env.HOMEBREW_CELLAR }}/fvm@${{ inputs.fvm-version }}
-        key: ${{ runner.os }}-homebrew-fvm-${{ inputs.fvm-version }}
-        restore-keys: ${{ runner.os }}-homebrew-fvm-
     - name: Cache FVM
       uses: actions/cache@v3
       with:
